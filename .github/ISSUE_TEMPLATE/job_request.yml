@@ -1,0 +1,20 @@
+name: "채용 공고 요청"
+description: "페이스북/웹 게시용 채용 공고 작성 요청입니다."
+title: "[Jobs] "
+labels: ["jobs"]
+body:
+  - type: input
+    id: location
+    attributes: { label: 근무지, placeholder: "예: 세종 / 광교, 수원" }
+    validations: { required: true }
+  - type: input
+    id: startdate
+    attributes: { label: 시작일, placeholder: "예: 2025-03-04" }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: 핵심 조건, placeholder: "근무시간, 수업, 급여/복지 등 요약" }
+    validations: { required: true }
+  - type: textarea
+    id: screening
+    attributes: { label: 지원자 스크리닝 기준, placeholder: "예: E-2 가능한 자, 현재 한국 거주자 등" }
