@@ -1,0 +1,10 @@
+name: Common CI
+on: { workflow_call: {} }
+permissions: { contents: read }
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Markdown lint (예시)
+        run: echo "run your linter here"
