@@ -1,0 +1,22 @@
+name: "뉴스/가이드 원고 제안"
+description: "게시될 기사/가이드의 제안서입니다."
+title: "[News] "
+labels: ["news"]
+body:
+  - type: input
+    id: title
+    attributes: { label: 제안 제목 }
+    validations: { required: true }
+  - type: textarea
+    id: summary
+    attributes: { label: 한줄 요약(핵심 메시지) }
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes: { label: 출처/근거 링크, placeholder: "URL 2–3개" }
+    validations: { required: true }
+  - type: textarea
+    id: checklist
+    attributes:
+      label: 체크리스트
+      value: "- [ ] 사실 확인\n- [ ] 저작권 확인(이미지/영상)\n- [ ] 내부 리뷰어 지정"
