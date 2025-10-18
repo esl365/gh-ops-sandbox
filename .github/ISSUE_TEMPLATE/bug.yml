@@ -1,0 +1,21 @@
+name: "버그 신고"
+description: "문제 재현 정보를 작성해주세요."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: repro
+    attributes: { label: 재현 절차, placeholder: "1) … 2) … 3) …" }
+    validations: { required: true }
+  - type: dropdown
+    id: os
+    attributes: { label: 운영체제, options: ["Windows 11","macOS","Ubuntu 22.04+"] }
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: 브라우저, placeholder: "예: Chrome 120" }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: 기대 결과 }
+    validations: { required: true }
