@@ -1,0 +1,41 @@
+name: Deploy Hugo to Pages
+on: { push: { branches: ["main"] }, workflow_dispatch: {} }
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: "pages", cancel-in-progress: true }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hugo
+            resources
+          key: ${{ runner.os }}-hugo-${{ hashFiles('**/*.md', '**/*.toml', '**/*.yaml', '**/*.yml') }}
+          restore-keys: ${{ runner.os }}-hugo-
+
+      - uses: peaceiris/actions-hugo@v2
+        with: { hugo-version: "latest" }
+      - name: Build
+        run: hugo --minify
+
+      - name: Debug on Failure
+        if: failure()
+        run: |
+          echo "::error::워크플로우 실패! 확인 순서:"
+          echo "1) Hugo 버전 2) public 폴더 생성 3) 테마 경로/서브모듈"
+          ls -la
+
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: ./public }
+
+  deploy:
+    needs: build
+    environment: { name: github-pages }
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
