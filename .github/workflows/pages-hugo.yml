@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: actions/cache@v4
         with:
@@ -17,7 +17,7 @@ jobs:
           key: ${{ runner.os }}-hugo-${{ hashFiles('**/*.md', '**/*.toml', '**/*.yaml', '**/*.yml') }}
           restore-keys: ${{ runner.os }}-hugo-
 
-      - uses: peaceiris/actions-hugo@v2
+      - uses: peaceiris/actions-hugo@v3
         with: { hugo-version: "latest" }
       - name: Build
         run: hugo --minify
@@ -29,7 +29,7 @@ jobs:
           echo "1) Hugo 버전 2) public 폴더 생성 3) 테마 경로/서브모듈"
           ls -la
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with: { path: ./public }
 
   deploy:
